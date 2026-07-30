@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shelf Manager - a personal book inventory tracker to manage your collection." />
+  <title>Shelf Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-wrap">
+      <div class="brand">
+        <span class="brand-glyph">🗂️</span>
+        <span class="brand-name">Shelf Manager</span>
+      </div>
+      <span class="brand-sub">Personal Book Inventory</span>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <aside class="sidebar">
+      <div class="counter-block" id="ctr-all">
+        <span class="ctr-num" id="num-all">0</span>
+        <span class="ctr-lbl">Total</span>
+      </div>
+      <div class="counter-block" id="ctr-avail">
+        <span class="ctr-num" id="num-avail">0</span>
+        <span class="ctr-lbl">Available</span>
+      </div>
+      <div class="counter-block" id="ctr-borrow">
+        <span class="ctr-num" id="num-borrow">0</span>
+        <span class="ctr-lbl">Borrowed</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <form id="entry-form" class="entry-form" autocomplete="off" novalidate>
+        <p class="form-heading">Add a Book</p>
+
+        <div class="field-wrap">
+          <label for="inp-name">Title <span class="req-dot">*</span></label>
+          <input id="inp-name" type="text" placeholder="Book title" required />
+        </div>
+        <div class="field-wrap">
+          <label for="inp-writer">Author <span class="req-dot">*</span></label>
+          <input id="inp-writer" type="text" placeholder="Author name" required />
+        </div>
+        <div class="field-wrap">
+          <label for="inp-cat">Category</label>
+          <input id="inp-cat" type="text" placeholder="e.g. Fiction" />
+        </div>
+        <div class="field-wrap">
+          <label for="inp-state">Status</label>
+          <select id="inp-state">
+            <option value="available">Available</option>
+            <option value="borrowed">Borrowed</option>
+          </select>
+        </div>
+
+        <button type="submit" class="action-btn primary-btn" id="submit-btn">
+          Add to Shelf
+        </button>
+      </form>
+    </aside>
+
+    <main class="content-area">
+      <div class="content-top">
+        <h1 class="content-title">My Collection</h1>
+        <div class="toolbar">
+          <input id="qsearch" type="text" placeholder="Search title, author, category…" oninput="applyFilters()" />
+          <select id="qstate" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="available">Available</option>
+            <option value="borrowed">Borrowed</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="spinner-wrap" class="state-block">
+        <div class="ring-loader"></div>
+        <span>Loading…</span>
+      </div>
+
+      <div id="vacant-wrap" class="state-block hidden">
+        <span class="vacant-icon">📭</span>
+        <span>Nothing here yet. Add your first book!</span>
+      </div>
+
+      <div id="grid-wrap" class="hidden">
+        <table class="shelf-table" id="shelf-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Added</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="shelf-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="dialog-box">
+      <div class="dialog-top">
+        <span>Edit Entry</span>
+        <button id="close-dialog" onclick="hideDialog()">✕</button>
+      </div>
+      <form id="edit-form" class="entry-form" novalidate>
+        <input type="hidden" id="edit-vid" />
+        <div class="field-wrap">
+          <label for="edit-name">Title</label>
+          <input id="edit-name" type="text" required />
+        </div>
+        <div class="field-wrap">
+          <label for="edit-writer">Author</label>
+          <input id="edit-writer" type="text" required />
+        </div>
+        <div class="field-wrap">
+          <label for="edit-cat">Category</label>
+          <input id="edit-cat" type="text" />
+        </div>
+        <div class="field-wrap">
+          <label for="edit-state">Status</label>
+          <select id="edit-state">
+            <option value="available">Available</option>
+            <option value="borrowed">Borrowed</option>
+          </select>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="action-btn ghost-btn" onclick="hideDialog()">Cancel</button>
+          <button type="submit" class="action-btn primary-btn" id="save-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="snack" class="snack hidden" role="status"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
